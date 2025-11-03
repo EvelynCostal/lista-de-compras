@@ -1,14 +1,14 @@
 package modelos;
 
-public class Carrinho {
+public class Carrinho implements Comparable<Carrinho>{
     private String nome;
-    private float valor;
+    private double valor;
 
     public Carrinho(String nome) {
         this.nome = nome;
     }
 
-    public void setValor(float valor) {
+    public void setValor(double valor) {
         this.valor = valor;
     }
 
@@ -16,14 +16,18 @@ public class Carrinho {
         return nome;
     }
 
-    public float getValor() {
+    public double getValor() {
         return valor;
     }
 
     @Override
     public String toString() {
-        return "Carrinho: " +
-                "nome= " + nome +
-                " valor= " + valor;
+        return "nome = " + nome +
+                ", valor = " + valor;
+    }
+
+    @Override
+    public int compareTo(Carrinho o) {
+        return Double.valueOf(this.valor).compareTo(Double.valueOf(o.valor)) ;
     }
 }

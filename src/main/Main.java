@@ -4,10 +4,10 @@ import modelos.Carrinho;
 import modelos.CartaoCredito;
 
 
+import java.util.Collections;
 import java.util.Scanner;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+
 public class Main {
     public static void main(String[] args) {
         int controle = 1;
@@ -29,7 +29,9 @@ public class Main {
         if(cartao.permissaoCompra(carrinho)){
 
             System.out.println("Compra realizada! O seu saldo é " + cartao.getSaldo());
-            System.out.println(carrinho);
+            System.out.println("Carrinho");
+            Collections.sort(cartao.getListaDeProdutos());
+            System.out.println(cartao.getListaDeProdutos());
             System.out.println("Gostaria de continuar comprando?" +
                     "1 - SIM" +
                     "0 - NÃO");
